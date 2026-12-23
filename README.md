@@ -1,4 +1,4 @@
-# Workout Plan Management System (Laravel 12 / PHP 8.4)
+# Workout Plan Management System (Laravel / PHP 8.4)
 
 A modern, responsive, production-ready Laravel web application for designing, organizing, and assigning workout plans to gym members with full exercise-level breakdown and real-time coaching analytics.
 
@@ -12,14 +12,14 @@ A modern, responsive, production-ready Laravel web application for designing, or
 - **Interactive Multi-Criteria Filtering**: Instant client & server-side filtering by **Fitness Goal**, **Difficulty Level**, **Assigned Trainer**, and **Status Tabs** (Draft, Active, Paused, Completed, Archived), alongside real-time full-text search.
 - **KPI Metrics Dashboard**: Live analytics calculating Total Plans, Active Programs, Coach Roster Count, Average Duration in weeks, and Total Logged Exercises.
 - **Modern RESTful API**: Full RESTful endpoints under `/api/plans` with FormRequest validation (HTTP 422 with granular field errors) and CSRF protection.
-- **High Performance & Zero Build Complexity**: Vanilla JS with Blade views, responsive mobile-friendly UI, and SQLite persistence.
+- **High Performance & Zero Build Complexity**: Vanilla JS with Blade views, responsive mobile-friendly UI, and MySQL persistence.
 
 ---
 
 ## 🏗️ Architecture & Technology Stack
 
-- **Framework**: Laravel 12.x on PHP 8.4
-- **Database**: SQLite with WAL mode & foreign keys enabled
+- **Framework**: Laravel 13.x on PHP 8.4
+- **Database**: MySQL 8.0+ / MariaDB (`workout_plan_management_system`, InnoDB with cascading foreign keys, dump included at `database/workout_plan_management_system.sql`)
 - **Models**:
   - `App\Models\WorkoutPlan` (hasMany `PlanExercise`)
   - `App\Models\PlanExercise` (belongsTo `WorkoutPlan`)
@@ -31,22 +31,33 @@ A modern, responsive, production-ready Laravel web application for designing, or
 
 ---
 
-## 🚀 Quick Start & Setup
+## 🚀 Quick Start & Setup (Laragon / XAMPP / MySQL)
 
 ### 1. Requirements
-- PHP 8.4+ with SQLite, PDO, cURL, and mbstring extensions enabled
-- Composer 2.x
+- PHP 8.3+ / 8.4 with `pdo_mysql`, `mysqli`, `pdo_sqlite`, `cURL`, and `mbstring` extensions enabled
+- MySQL 8.0+ or MariaDB (via Laragon, XAMPP, or standalone MySQL)
+- Composer 2.x (vendor dependencies are already included)
 
-### 2. Installation & Setup
+### 2. Database Import (phpMyAdmin / HeidiSQL / CLI)
+You can import the ready-made database dump directly:
+1. Open **phpMyAdmin** (`http://localhost/phpmyadmin`) or **HeidiSQL** in Laragon.
+2. Click **Import** and choose [`database/workout_plan_management_system.sql`](database/workout_plan_management_system.sql).
+   - This automatically creates the `workout_plan_management_system` database, all tables, and 7 sample workout plans with 30 exercises.
+3. Alternatively, via MySQL CLI:
+   ```bash
+   mysql -u root < database/workout_plan_management_system.sql
+   ```
+
+### 3. Environment & Application Setup
 ```bash
-# Install dependencies
+# Install dependencies (optional if vendor/ is already present)
 composer install
 
-# Environment setup
+# Environment setup (configured for MySQL by default)
 cp .env.example .env
 php artisan key:generate
 
-# Run migrations and seed realistic sample gym data
+# Or recreate schema & seed fresh data via Artisan
 php artisan migrate:fresh --seed
 ```
 
