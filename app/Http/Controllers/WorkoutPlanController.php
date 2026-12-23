@@ -204,18 +204,18 @@ class WorkoutPlanController extends Controller
     {
         $exercises = $plan->exercises->map(fn ($ex) => [
             'id' => $ex->id,
-            'day_label' => $ex->day_label,
+            'day_label' => $ex->day_label ?? '',
             'exercise_name' => $ex->exercise_name,
             'sets' => $ex->sets,
             'reps' => $ex->reps,
-            'rest_period' => $ex->rest_period,
-            'notes' => $ex->notes,
+            'rest_period' => $ex->rest_period ?? '',
+            'notes' => $ex->notes ?? '',
         ])->toArray();
 
         return [
             'id' => $plan->id,
             'plan_name' => $plan->plan_name,
-            'member_name' => $plan->member_name,
+            'member_name' => $plan->member_name ?? '',
             'fitness_goal' => $plan->fitness_goal,
             'difficulty_level' => $plan->difficulty_level,
             'duration_value' => $plan->duration_value,
@@ -224,7 +224,7 @@ class WorkoutPlanController extends Controller
             'duration_days' => $plan->duration_days,
             'assigned_trainer' => $plan->assigned_trainer,
             'status' => $plan->status,
-            'notes' => $plan->notes,
+            'notes' => $plan->notes ?? '',
             'exercises' => $exercises,
             'exercise_count' => count($exercises),
             'created_at' => $plan->created_at?->toIso8601String(),

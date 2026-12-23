@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('workout_plans', function (Blueprint $table) {
             $table->id();
             $table->string('plan_name', 120);
-            $table->string('member_name', 80)->default('');
+            $table->string('member_name', 80)->nullable()->default('');
             $table->string('fitness_goal', 50);
             $table->string('difficulty_level', 20);
             $table->unsignedInteger('duration_value');
@@ -19,7 +19,7 @@ return new class extends Migration
             $table->unsignedInteger('duration_days');
             $table->string('assigned_trainer', 80);
             $table->string('status', 20)->default('Active');
-            $table->text('notes')->default('');
+            $table->text('notes')->nullable();
             $table->timestamps();
 
             $table->index('fitness_goal');
